@@ -1,0 +1,319 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+
+  background-color: var(--white);
+}
+
+/* Conteneur principal pour le créateur de sandwich */
+.createur-sandwich {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  justify-content: flex-start;
+  align-items: left;
+  flex-direction: column;
+  padding: 2rem;
+
+  /* Dégradé de fond */
+  background: linear-gradient(45deg, var(--white), var(--alt-white));
+  background-size: 200% 200%;
+  animation: fadeGradient 5s ease infinite;
+  will-change: background-position;
+  overflow: hidden;
+
+  @keyframes fadeGradient 
+  {
+    0%, 100% { background-position: 0 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  @media only screen and (min-width: 1490px)
+  {
+    z-index: 10000;
+  }
+
+
+  h1 
+  {
+    font-size: 4rem;
+    color: var(--teal);
+    margin:0;
+  }
+
+  p 
+  {
+    font-size: 1.5rem;
+    color: var(--green);
+    margin:0;
+  }
+}
+
+/* Conteneur pour le check */
+.order-check
+{
+  width: 37rem;
+  height: fit-content;
+  padding: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+
+  h1 
+  {
+    font-size: 3.5rem;
+    color: var(--teal);
+  }
+}
+
+/* Section pour les ingrédients */
+.section-ingredient
+{
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 2px var(--alt-green) solid;
+  height: fit-content;
+  width: 36rem;
+  padding: 8px 0;
+
+  /* Conteneur pour chaque ingrédient */
+  .ingredient-container
+  {
+    display: flex;
+    align-items: center;
+    width: 40%;
+  
+    /* Conteneur pour les options de sélection */
+    .input-container
+    {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 6rem;
+      height: 100%;
+      margin-right: -17px;
+  
+      label 
+      {
+        font-size: .9rem;
+        color: var(--green);
+        margin-bottom: 0.5rem;
+        text-align: center;
+      }
+
+
+      input[type=radio] 
+      {
+        appearance: none;
+        background-color: #fff;
+        margin: 0;
+        font: inherit;
+        color: #E91E63;
+        width: 1.15em;
+        height: 1.15em;
+        border: 0.15em solid currentColor;
+        border-radius: 0%;
+        display: grid;
+        place-content: center;
+
+        &::before 
+        {
+          content: "";
+          width: 0.65em;
+          height: 0.65em;
+          transform: scale(0);
+          transition: 120ms transform ease-in-out;
+          box-shadow: inset 1em 1em #E91E63;
+          background-color: CanvasText;
+          clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+          transform-origin: top bottom;
+        }
+
+        &:checked::before 
+        {
+          transform: scale(1);
+        }
+      }
+    }
+  }
+
+}
+
+
+/* IMAGES */
+.bread-image {
+  display: none;
+  max-height: 37rem;
+  position: fixed;
+  right: 27rem;
+  bottom: 2rem;
+  object-fit: scale-down;
+  z-index: 1000;
+}
+
+
+
+#img-bread5
+{
+  right: 25rem;
+}
+
+#img-bread6, #img-bread7
+{
+  right: 32rem;
+}
+
+.vegetable-image
+{
+  display: none;
+  max-width: 17rem;
+  position: fixed;
+  right: 29rem;
+  bottom: 29rem;
+  object-fit: scale-down;
+}
+
+.cheese-image
+{
+  display: none;
+  max-width: 20rem;
+  position: fixed;
+  right: 29rem;
+  bottom: 21rem;
+  object-fit: scale-down;
+  z-index: 1000;
+}
+
+.meat-image
+{
+  display: none;
+  max-width: 20rem;
+  position: fixed;
+  right: 30rem;
+  bottom: 11rem;
+  object-fit: scale-down;
+  z-index: 100;
+}
+
+.extra-image
+{
+  display: none;
+  max-width: 17rem;
+  position: fixed;
+  right: 30rem;
+  bottom: 11rem;
+  object-fit: scale-down;
+}
+
+.sauce-image
+{
+  display: none;
+  max-width: 16rem;
+  position: fixed;
+  right: 30rem;
+  bottom: 11rem;
+  object-fit: scale-down;
+}
+
+.btn--action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.btn--action
+{
+  position: absolute;
+  bottom: 2rem;
+  right: 9rem;
+  
+  border: none;
+  padding: 10px 3rem;
+  background-color: var(--pink);
+  color: var(--white);
+  font-family: "Instrument Serif", sans-serif;
+  font-size: 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  
+}
+
+.btn--action:hover
+{
+  background-color: var(--alt-green);
+  color: var(--alt-white);
+  cursor: pointer;
+}
+
+.btn--randomizer
+{
+  border: none;
+  padding: 5px 1rem;
+  margin-top: 5px;
+  background-color: var(--teal);
+  color: var(--white);
+  font-family: "Instrument Serif", sans-serif;
+  font-size: 20px;
+  border-radius: 25px;
+  text-decoration: none;
+}
+
+@media only screen and (min-width: 1420px)
+{
+  .bread-image
+  {
+    right: 29rem;
+    bottom: 2rem;
+  }
+
+  #img-bread5
+  {
+    right: 26rem;
+  }
+
+  #img-bread6, #img-bread7
+  {
+    right: 32rem;
+  }
+
+  .vegetable-image
+  {
+    right: 29rem;
+    bottom: 29rem;
+  }
+
+  .cheese-image
+  {
+    right: 27rem;
+    bottom: 23rem;
+  }
+
+  #cheese-image4
+  {
+    bottom: 26rem;
+  }
+
+  .meat-image
+  {
+    right: 28rem;
+    bottom: 16rem;
+  }
+
+  .extra-image
+  {
+    right: 29rem;
+    bottom: 10rem;
+  }
+
+  .sauce-image
+  {
+    right: 30rem;
+    bottom: 8rem;
+  }
+
+}

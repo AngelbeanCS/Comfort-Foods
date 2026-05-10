@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nabla&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Single:wght@100..900&family=Instrument+Serif:ital@0;1&family=Nabla&display=swap');
+
+:root
+{
+    /* palette de couleurs principale */
+    --teal: #105666;
+    --pink: #d3968C;
+    --white: #f2eed1;
+    --light-green: #839958;
+    --green: #0a3323;
+
+    /* Palette de couleurs alternative */
+    --alt-teal: #2d7a87;
+    --alt-pink: #b26e67;
+    --alt-white: #ddd59e;
+    --alt-green: #6a7c3c;
+    --alt-green: #1a563c;
+}
+
+@font-face
+{
+    font-family: TT Ramillas;
+    src: url(../Font/TT\ Ramillas\ Trial\ Variable\ Italic.ttf);
+}
+
+
+.instrument-serif-regular {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+h1,h2,h3
+{
+    font-family: 'Instrument Serif', sans-serif;
+}
+
+p,span,li
+{
+    font-family: 'TT Ramillas', sans-serif;
+}

@@ -1,0 +1,143 @@
+html, body 
+{
+  position: relative;
+  height: 100%;
+  background: var(--white);
+  font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Conteneur principal pour les boissons */
+.breuvage-container
+{
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+
+  background: linear-gradient(45deg, var(--light-green), var(--alt-green));
+  background-size: 200% 200%;
+  animation: fadeGradient 5s ease infinite;
+  will-change: background-position;
+  overflow: hidden;
+
+  padding: 1rem;
+
+  h1 
+  {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: var(--white);
+  }
+}
+
+/* Section pour les boissons */
+.section-breuvage
+{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  width: 80%;
+  height: 95%;
+
+}
+
+/* Conteneur pour chaque boisson */
+.drink-container
+{
+  width: max-content;
+}
+
+/* Image pour chaque boisson */
+.drink-image
+{
+  display: none;
+  max-width: 20rem;
+  position: fixed;
+  right: 42rem;
+  bottom: 6rem;
+}
+
+/* Conteneur pour les options de sélection */
+.input-container
+{
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: fit-content;
+  height: fit-content;
+  margin: none;
+  padding-left: 2rem;
+  
+  label
+  {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--pink);
+    width: max-content;
+    font-family: TT Ramillas, sans-serif;
+  }
+  
+  input[type=radio] 
+  {
+    appearance: none;
+    background-color: #fff;
+    margin: 0;
+    font: inherit;
+    color: #E91E63;
+    width: 1.15em;
+    height: 1.15em;
+    border: 0.15em solid currentColor;
+    border-radius: 0%;
+    display: grid;
+    place-content: center;
+    margin-right: 5px;
+
+      &::before 
+      {
+        content: "";
+        width: 0.65em;
+        height: 0.65em;
+        transform: scale(0);
+        transition: 120ms transform ease-in-out;
+        box-shadow: inset 1em 1em #E91E63;
+        background-color: CanvasText;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        transform-origin: top bottom;
+      }
+
+      &:checked::before 
+      {
+        transform: scale(1);
+      }
+    }
+}
+
+.btn--action
+{
+position: absolute;
+bottom: 2rem;
+right: 9rem;
+
+border: none;
+padding: 10px 3rem;
+background-color: var(--pink);
+color: var(--white);
+font-family: "Instrument Serif", sans-serif;
+font-size: 20px;
+border-radius: 25px;
+text-decoration: none;
+}
+
+.btn--action:hover
+{
+  background-color: var(--alt-green);
+  color: var(--alt-white);
+  cursor: pointer;
+}
